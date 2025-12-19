@@ -1,4 +1,4 @@
-import { WINDOW_CONFIG,INITIAL_Z_INDEX } from '#constants/index.js';
+import { WINDOW_CONFIG,INITIAL_Z_INDEX } from '../constants/index.js';
 import {create} from 'zustand';
 import { immer} from 'zustand/middleware/immer';
 
