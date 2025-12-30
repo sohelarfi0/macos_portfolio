@@ -1,8 +1,8 @@
 import React from 'react'
-import {Navbar,Welcome,Dock} from '../components/index.js'
+import {Home,Navbar,Welcome,Dock} from '../components/index.js'
 import {Draggable} from 'react-draggable';
 import  gsap from 'gsap';
-import {Terminal} from './windows/index.js';
+import {Contact,Text,Finder,Resume, Safari, Terminal} from './windows/index.js';
 gsap.registerPlugin(Draggable);
 
 const App = () => {
@@ -13,6 +13,12 @@ const App = () => {
       <Dock/>
 
       <Terminal/>
+      <Safari/>
+      <Resume/>
+      <Finder/>
+      <Text/>
+      <Contact/>
+      <Home/>
     </main>  )
 }
 

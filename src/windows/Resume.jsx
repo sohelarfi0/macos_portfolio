@@ -1,0 +1,43 @@
+import React from 'react'
+import {Document,Page,pdfjs} from "react-pdf";
+import { Download } from 'lucide-react';
+import { WindowControls } from '#components/WindowControls/WindowControls';
+import "react-pdf/dist/page/AnnotationLayer.css";
+import "react-pdf/dist/page/TextLayer.css";
+import WindowWrapper from '#hoc/WindowWrapper';
+pdfjs.GlobalWorkerOptions.workerSrc=new URL(
+    "pdfjs-dist/build/pdf.worker.min.js",
+    import.meta.url,
+
+).toString();
+
+const Resume = () => {
+  return (
+    <>
+    <div id="window-header">
+        <WindowControls target="resume"/>
+        <h2>Resume.pdf</h2>
+        <a href="files/resume.pdf"
+        Download
+        className='cursor-pointer'
+        title="Download resume"
+    >
+        <Download className='icon'/>
+    </a>
+    </div>
+    <Document file="files/resume.pdf">
+    <Page
+    pageNumber={1}
+    renderTextLayer
+    renderAnnotationLayer
+    />
+    </Document>
+    </>
+  )
+}
+
+
+const ResumeWindow=WindowWrapper(Resume,"resume");
+
+
+export default ResumeWindow;
